@@ -1,0 +1,6 @@
+{
+  "steal_success_rate": 0.4,
+  "police_penalty_rate": 0.5,
+  "two_same_rate": 0.25,
+  "three_same_rate": 0.1
+}

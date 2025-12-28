@@ -1,0 +1,28 @@
+{
+  "player1": {
+    "id": "U001",
+    "pin": "1234",
+    "money": 1000
+  },
+  "player2": {
+    "id": "U002",
+    "pin": "4321",
+    "money": 850
+  },
+  "123123": {
+    "money": 330,
+    "lixi_left": 0
+  },
+  "as": {
+    "money": 1310,
+    "lixi_left": 0
+  },
+  "1111111": {
+    "money": 1000,
+    "lixi_left": 4
+  },
+  "2342332123": {
+    "money": 960,
+    "lixi_left": 0
+  }
+}

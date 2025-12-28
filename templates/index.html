@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bầu Cua</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎲 BẦU CUA TÔM CÁ 🎲</h1>
+<!-- 🎵 MUSIC CONTROL -->
+<div class="section music-box">
+  🎵 Nhạc Tết
+  <input type="checkbox" id="musicToggle" checked> Bật
+  <br>
+  🔊 Âm lượng
+  <input type="range" id="musicVolume" min="0" max="1" step="0.01">
+</div>
+
+<!-- USER -->
+<div id="userBox" class="section">
+  <input id="playerName" placeholder="Nhập tên mới">
+  <select id="playerSelect">
+    <option value="">-- Chọn người chơi --</option>
+    {% for p in players %}
+    <option value="{{p}}">{{p}}</option>
+    {% endfor %}
+  </select>
+  <button class="btn-start" onclick="setUser()">BẮT ĐẦU</button>
+</div>
+
+<div id="logoutBox" class="section hidden">
+  👤 <b id="currentUser"></b>
+  <button class="btn-start" onclick="logout()">ĐỔI NGƯỜI CHƠI</button>
+</div>
+
+<!-- 💰 WALLET (ID BẮT BUỘC) -->
+<div class="wallet">
+  💰 Ví: <span id="money">0</span>$ |
+  🧧 Lì xì còn: <span id="lixiLeft">0</span>
+</div>
+
+<!-- BET -->
+<div class="bet-grid">
+{% for a in emoji %}
+<div class="animal">
+{{ emoji[a] }}
+<input type="number" id="{{a}}" value="0" step="100" min="0">
+</div>
+{% endfor %}
+</div>
+
+<div class="center">
+<button class="btn-lac" onclick="play()">LẮC 🎲</button>
+</div>
+
+<div id="dice">
+  <span class="dice">❓</span>
+  <span class="dice">❓</span>
+  <span class="dice">❓</span>
+</div>
+
+<!-- LÌ XÌ -->
+<div class="section lixi-box">
+<button class="lixi-btn" onclick="lixi()">🧧 Xin Lì Xì</button>
+<div id="lixiMsg" class="lixi-msg"></div>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="section leaderboard-box">
+<h2>🏆 LEADERBOARD</h2>
+<div class="leader-header">
+  <span>Player</span><span>Money</span>
+</div>
+<div id="leaderboard">
+{% for p,m in leaderboard.items() %}
+<div class="leader-row">
+  <span>{{p}}</span><span>{{m}}</span>
+</div>
+{% endfor %}
+</div>
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
